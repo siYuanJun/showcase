@@ -1,7 +1,7 @@
 {
   "title": "一家 AI 团队公司，怎么运转",
   "eyebrow": "HARNESS TEAM SYSTEM · 公司运转",
-  "subtitle": "一句话需求进公司，过澄清、画像、组队、派工、执行、评审、交付，最后蒸馏成下一轮的基线。点机器看职责与吃吐。",
+  "subtitle": "七支团队、22 个角色，组成一家能把一句话做成交付的公司。需求进厂过八个工位，点机器看它带几个人、吃什么、吐什么。",
   "viewMode": "journey",
   "form": {
     "archetype": "machine-factory",
@@ -105,57 +105,66 @@
     },
     {
       "id": "m-ontology",
-      "name": "本体建模机",
+      "name": "本体团队 7人",
       "position": "execute",
       "machineType": "assembly",
       "input": "业务概念与约束",
       "output": "本体图谱与库表方案",
-      "summary": "七人六环：定方向、调研、建模、并行实现、验收、汇总。"
+      "summary": "7 人六环：编排、需求、调研、建模、应用、工程、审计；建模不收敛，后面全是返工。"
     },
     {
       "id": "m-content",
-      "name": "内容工厂",
+      "name": "内容工厂 5人",
       "position": "execute",
       "machineType": "control",
       "input": "待查证的主题",
       "output": "可发布内容",
-      "summary": "查证产出带置信度的证据，只有绿数据放行写作，编辑独立审计，人类拍板。"
+      "summary": "5 人：编排、查证、写作、审计、人类闸门；只有绿数据放行给写作。"
     },
     {
       "id": "m-prd",
-      "name": "PRD 起草机",
+      "name": "PRD 起草 3人",
       "position": "execute",
       "machineType": "press",
       "input": "项目档案",
       "output": "PRD 初稿",
-      "summary": "三环起草：蒸馏背景、起草正文、校核范围，越界当场退回。"
+      "summary": "3 人：蒸馏背景、起草正文、校核范围；越界与矛盾当场退回。"
+    },
+    {
+      "id": "m-db",
+      "name": "数据库 1人",
+      "position": "execute",
+      "machineType": "control",
+      "input": "表设计与变更单",
+      "output": "评审过的 schema",
+      "summary": "1 人：表设计评审与 schema 演进，变更分级。"
     },
     {
       "id": "m-review",
-      "name": "四视角检测台",
+      "name": "PRD 评审 4人",
       "position": "review",
       "machineType": "inspect",
       "input": "PRD 初稿",
       "output": "评审报告",
-      "summary": "行业、逻辑、价值、技术四路并行挑问题，汇总成一张退回清单。"
+      "summary": "4 人四视角：行业、逻辑、价值、技术各挑各的问题，汇总后退回起草方。"
     },
     {
       "id": "m-audit",
-      "name": "团队体检仪",
+      "name": "团队审计 1人",
       "position": "review",
       "machineType": "inspect",
       "input": "团队配置与运行记录",
       "output": "五维断点清单",
-      "summary": "人、大脑、配合、导向、提示词五项打分，团队本身也要被验收。"
+      "summary": "1 人五维打分：人、大脑、配合、导向、提示词，输出断点清单。"
     },
     {
       "id": "m-ops",
-      "name": "交付操作台",
+      "name": "运维 1人",
       "position": "deliver",
       "machineType": "control",
       "input": "验收通过的变更",
       "output": "留痕的交付记录",
-      "summary": "部署、变更、回滚每步留记录，命令按安全纪律走。"
+      "summary": "1 人执行部署与操作，每条留痕，按安全命令纪律走。"
     },
     {
       "id": "m-pack",
