@@ -142,6 +142,8 @@
     font-family: var(--font-mono); font-size: 11px; color: var(--fg-2);
     border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 999px; padding: 2px 10px;
   }
+  .ec-locked { font-size: 11px; color: #7c8aa0; letter-spacing: .06em; padding: 6px 10px; border: 1px dashed rgba(124,138,160,.45); border-radius: 6px; }
+  .p-locked { font-size: 11px; color: #7c8aa0; letter-spacing: .04em; }
   .ec-actions { display: flex; gap: 8px; margin-top: 16px; align-items: center; }
   .ec-open {
     flex: 1; display: inline-flex; align-items: center; justify-content: space-between;
@@ -318,8 +320,8 @@ const EXHIBITS = [
     id: 'S-01', zone: 'system', hero: true, sculpture: 'factory',
     title: '软件研发工厂', en: 'PRODUCTION-GRADE DELIVERY',
     desc: '从客户想法到交付物的全链路工厂：8 个工位、30 台机器、60 个技能如何串成一条产线。',
-    tags: ['体系工程', '3D 可视化', '离线可跑'],
-    href: './private-exhibit/index.html', linkText: '打开工程', external: false
+    tags: ['体系工程', '3D 可视化', '私有'],
+    locked: true
   },
   // Left Arc: 01 Product Visuals (4)
   {
@@ -738,7 +740,9 @@ function renderCard(ex) {
     <div class="ec-desc">${esc(ex.desc)}</div>
     <div class="ec-tags">${ex.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
     <div class="ec-actions">
-      <a class="ec-open" href="${esc(ex.href)}" target="_blank" rel="noopener">${esc(ex.linkText)} <span>${arrow}</span></a>
+      ${ex.locked
+        ? `<span class="ec-locked">私有工程 · 暂不开放</span>`
+        : `<a class="ec-open" href="${esc(ex.href)}" target="_blank" rel="noopener">${esc(ex.linkText)} <span>${arrow}</span></a>`}
       <button class="ec-nav-btn" id="btnPrev" title="上一个展品">←</button>
       <button class="ec-nav-btn" id="btnNext" title="下一个展品">→</button>
     </div>
@@ -780,7 +784,9 @@ function buildGridOverlay() {
             <p class="p-desc">${esc(ex.desc)}</p>
             <div class="p-tags">${ex.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
             <div class="p-acts">
-              <a class="p-link" href="${esc(ex.href)}" target="_blank" rel="noopener">${esc(ex.linkText)} <span>${ex.external ? '↗' : '→'}</span></a>
+              ${ex.locked
+                ? `<span class="p-locked">私有工程 · 暂不开放</span>`
+                : `<a class="p-link" href="${esc(ex.href)}" target="_blank" rel="noopener">${esc(ex.linkText)} <span>${ex.external ? '↗' : '→'}</span></a>`}
               <button class="p-focus" data-focus="${ex.id}">3D 定位</button>
             </div>
           </div>
@@ -935,7 +941,7 @@ addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') stepExhibit(-1);
   else if (e.key === 'Enter') {
     const cur = EXHIBITS.find(x => x.id === selectedId);
-    if (cur) window.open(cur.href, '_blank', 'noopener');
+    if (cur && cur.href) window.open(cur.href, '_blank', 'noopener');
   }
 });
 
