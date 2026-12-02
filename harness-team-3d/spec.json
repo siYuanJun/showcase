@@ -1,0 +1,287 @@
+{
+  "title": "一家 AI 团队公司，怎么运转",
+  "eyebrow": "HARNESS TEAM SYSTEM · 公司运转",
+  "subtitle": "一句话需求进公司，过澄清、画像、组队、派工、执行、评审、交付，最后蒸馏成下一轮的基线。点机器看职责与吃吐。",
+  "viewMode": "journey",
+  "form": {
+    "archetype": "machine-factory",
+    "rationale": "主关系是多工位、多角色协同把一句话需求加工成交付物：部门是工位，角色是机器，部门之间交接的是产物，单用塔或流水线都看不清谁在哪个工位干什么。",
+    "stepMs": 1100
+  },
+  "positions": [
+    {
+      "id": "intake",
+      "name": "接单",
+      "order": 1,
+      "color": "#38BDF8",
+      "summary": "澄清目标、约束与验收，不澄清不开工。"
+    },
+    {
+      "id": "recon",
+      "name": "画像",
+      "order": 2,
+      "color": "#60A5FA",
+      "summary": "读仓库与技术栈，班子由项目画像决定。"
+    },
+    {
+      "id": "assemble",
+      "name": "组队",
+      "order": 3,
+      "color": "#8B7CF6",
+      "summary": "按画像选角色，定义与路由一起落盘。"
+    },
+    {
+      "id": "plan",
+      "name": "派工",
+      "order": 4,
+      "color": "#C084FC",
+      "summary": "拆里程碑，按角色出指令。"
+    },
+    {
+      "id": "execute",
+      "name": "执行",
+      "order": 5,
+      "color": "#3DDC97",
+      "summary": "多角色团队按流水线配合，各管一段。"
+    },
+    {
+      "id": "review",
+      "name": "评审",
+      "order": 6,
+      "color": "#FBBF24",
+      "summary": "四视角并行挑刺，团队再做五维体检。"
+    },
+    {
+      "id": "deliver",
+      "name": "交付",
+      "order": 7,
+      "color": "#F59E0B",
+      "summary": "产物落盘，换会话能接着跑。"
+    },
+    {
+      "id": "distill",
+      "name": "蒸馏",
+      "order": 8,
+      "color": "#5EEAD4",
+      "summary": "专项知识蒸馏成闭环团队，回灌下一轮。"
+    }
+  ],
+  "machines": [
+    {
+      "id": "m-intake",
+      "name": "需求澄清机",
+      "position": "intake",
+      "machineType": "press",
+      "input": "一句话想法",
+      "output": "三问澄清卡",
+      "summary": "把模糊想法压成目标、约束、验收标准三行，答不出来就退回提问。"
+    },
+    {
+      "id": "m-recon",
+      "name": "现场扫描仪",
+      "position": "recon",
+      "machineType": "inspect",
+      "input": "目标仓库",
+      "output": "项目画像",
+      "summary": "扫仓库结构、技术栈与既有约定，画像决定后面配什么人。"
+    },
+    {
+      "id": "m-builder",
+      "name": "组队装配台",
+      "position": "assemble",
+      "machineType": "assembly",
+      "input": "项目画像",
+      "output": "角色定义与路由表",
+      "summary": "双入口选型：预置套餐或自由勾选；每个角色注入术语、红线、交付物。"
+    },
+    {
+      "id": "m-planner",
+      "name": "任务拆解机",
+      "position": "plan",
+      "machineType": "sort",
+      "input": "澄清后的需求",
+      "output": "五类指令与启动入口",
+      "summary": "拆里程碑，按 PM / ENG / APP / QA / ORCH 分流，每类角色只拿自己那份。"
+    },
+    {
+      "id": "m-ontology",
+      "name": "本体建模机",
+      "position": "execute",
+      "machineType": "assembly",
+      "input": "业务概念与约束",
+      "output": "本体图谱与库表方案",
+      "summary": "七人六环：定方向、调研、建模、并行实现、验收、汇总。"
+    },
+    {
+      "id": "m-content",
+      "name": "内容工厂",
+      "position": "execute",
+      "machineType": "control",
+      "input": "待查证的主题",
+      "output": "可发布内容",
+      "summary": "查证产出带置信度的证据，只有绿数据放行写作，编辑独立审计，人类拍板。"
+    },
+    {
+      "id": "m-prd",
+      "name": "PRD 起草机",
+      "position": "execute",
+      "machineType": "press",
+      "input": "项目档案",
+      "output": "PRD 初稿",
+      "summary": "三环起草：蒸馏背景、起草正文、校核范围，越界当场退回。"
+    },
+    {
+      "id": "m-review",
+      "name": "四视角检测台",
+      "position": "review",
+      "machineType": "inspect",
+      "input": "PRD 初稿",
+      "output": "评审报告",
+      "summary": "行业、逻辑、价值、技术四路并行挑问题，汇总成一张退回清单。"
+    },
+    {
+      "id": "m-audit",
+      "name": "团队体检仪",
+      "position": "review",
+      "machineType": "inspect",
+      "input": "团队配置与运行记录",
+      "output": "五维断点清单",
+      "summary": "人、大脑、配合、导向、提示词五项打分，团队本身也要被验收。"
+    },
+    {
+      "id": "m-ops",
+      "name": "交付操作台",
+      "position": "deliver",
+      "machineType": "control",
+      "input": "验收通过的变更",
+      "output": "留痕的交付记录",
+      "summary": "部署、变更、回滚每步留记录，命令按安全纪律走。"
+    },
+    {
+      "id": "m-pack",
+      "name": "产物打包线",
+      "position": "deliver",
+      "machineType": "pack",
+      "input": "角色定义、指令、报告",
+      "output": "落盘产物包",
+      "summary": "全部落盘，下一个会话不用重新解释项目。"
+    },
+    {
+      "id": "m-loop",
+      "name": "知识蒸馏塔",
+      "position": "distill",
+      "machineType": "control",
+      "input": "这一轮的运行记录",
+      "output": "下一轮的知识基线",
+      "summary": "把专项领域蒸馏成目标、生命周期、推演、质检、终止的闭环团队。"
+    }
+  ],
+  "flow": [
+    {
+      "at": "m-intake",
+      "title": "需求进厂先澄清",
+      "detail": "目标、约束、验收三问过不了，退回提问，不靠猜开工。",
+      "product": "澄清卡",
+      "stageIndex": 1
+    },
+    {
+      "at": "m-recon",
+      "title": "先看现场再定编制",
+      "detail": "读仓库结构、技术栈与既有约定，形成项目画像。",
+      "product": "项目画像",
+      "stageIndex": 2
+    },
+    {
+      "at": "m-builder",
+      "title": "按画像组队",
+      "detail": "角色定义与路由表一起落盘，人不在场也能调度。",
+      "product": "班子配置",
+      "stageIndex": 3
+    },
+    {
+      "at": "m-planner",
+      "title": "把需求拆成能派的活",
+      "detail": "五类指令各归各的角色，附一键启动入口。",
+      "product": "任务指令",
+      "stageIndex": 4
+    },
+    {
+      "at": "m-ontology",
+      "title": "本体团队跑六环",
+      "detail": "建模不收敛，后面全是返工。",
+      "product": "图谱与库表",
+      "stageIndex": 5
+    },
+    {
+      "at": "m-content",
+      "title": "内容先查证再写",
+      "detail": "绿数据才放行，编辑独立审计。",
+      "product": "可发布内容",
+      "stageIndex": 5
+    },
+    {
+      "at": "m-prd",
+      "title": "PRD 三环起草",
+      "detail": "背景蒸馏、正文起草、范围校核，越界挡回。",
+      "product": "PRD 初稿",
+      "stageIndex": 5
+    },
+    {
+      "at": "m-review",
+      "title": "四视角并行挑刺",
+      "detail": "汇总成一张退回清单，不和起草方混着改。",
+      "product": "评审报告",
+      "stageIndex": 6
+    },
+    {
+      "at": "m-audit",
+      "title": "给团队做体检",
+      "detail": "五维打分，输出断点清单。",
+      "product": "断点清单",
+      "stageIndex": 6
+    },
+    {
+      "at": "m-ops",
+      "title": "交付与操作留痕",
+      "detail": "部署、变更、回滚每步留记录。",
+      "product": "交付记录",
+      "stageIndex": 7
+    },
+    {
+      "at": "m-pack",
+      "title": "产物落盘",
+      "detail": "角色、指令、报告全部落盘，换会话接着跑。",
+      "product": "产物包",
+      "stageIndex": 7
+    },
+    {
+      "at": "m-loop",
+      "title": "蒸馏成下一轮基线",
+      "detail": "专项知识回灌体系，下一轮从更高起点开始。",
+      "product": "知识基线",
+      "stageIndex": 8
+    }
+  ],
+  "views": {
+    "journey": {
+      "camera": {
+        "theta": 0.18,
+        "phi": 0.96,
+        "radius": 30,
+        "tx": -7.5,
+        "ty": 0.3,
+        "tz": 0.4
+      }
+    },
+    "overview": {
+      "camera": {
+        "theta": 0.05,
+        "phi": 0.88,
+        "radius": 41,
+        "tx": 0,
+        "ty": 0.15,
+        "tz": -2.0
+      }
+    }
+  }
+}

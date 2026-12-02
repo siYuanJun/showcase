@@ -19,6 +19,7 @@
 | `文档脱敏工具-可视化工程.html` | 业务工程 | 敏感信息识别与脱敏工程展示 |
 | `AI运维工程-可视化工程.html` | 业务工程 | AI 驱动的交付运维工程展示 |
 | `harness-team-visual/` | 方法论工程 | Harness 多 Agent 团队编排方法论可视化 |
+| `harness-team-3d/` | 方法论工程 | Harness 团队公司 3D 运转：8 工位 × 12 台机器，订单旅程与全厂总览两页 |
 | `fde-brain-visual/` | 方法论工程 | 数字员工大脑 · 前沿部署工程师（FDE） |
 | `ensemble-visual/` | 方法论工程 | 合奏体系：多智能体编排 ·「一个人，也可以是一支乐团」 |
 | `skill-flow-viz/` | 方法论工程 | Skill 工程可视化 → 独立公开仓库，[在线浏览](https://siyuanjun.github.io/skill-flow-viz/) |
