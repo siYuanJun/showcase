@@ -268,11 +268,11 @@
   <div class="top-left">
     <div class="brand-line"><span class="status-dot"></span><span>PORTFOLIO PAVILION · SHOWCASE</span></div>
     <h1>工程作品 <span>3D 展台</span></h1>
-    <div class="sub">10 项工程资产按三区立体陈列——点击展台推镜聚焦，拖拽 360° 环游展厅。</div>
+    <div class="sub">11 项工程资产按三区立体陈列——点击展台推镜聚焦，拖拽 360° 环游展厅。</div>
   </div>
 
   <div class="zone-nav" id="zoneNav">
-    <button class="zone-btn active" data-zone="all">全部展品 <span>10</span></button>
+    <button class="zone-btn active" data-zone="all">全部展品 <span>11</span></button>
     <button class="zone-btn" data-zone="product"><i style="background:#38bdf8"></i>01 业务产品</button>
     <button class="zone-btn" data-zone="visual"><i style="background:#a78bfa"></i>02 可视化工程</button>
     <button class="zone-btn" data-zone="system"><i style="background:#5eead4"></i>03 体系工程</button>
@@ -296,7 +296,7 @@
 
 <div class="grid-overlay" id="gridOverlay">
   <div class="grid-topbar">
-    <div class="gt-title">工程作品清单<span>10 项工程 · 3 大展区</span></div>
+    <div class="gt-title">工程作品清单<span>11 项工程 · 3 大展区</span></div>
     <button class="ctrl-btn on" id="btnCloseGrid">返回 3D 展台 ×</button>
   </div>
   <div class="grid-wrap" id="gridWrap"></div>
@@ -387,6 +387,13 @@ const EXHIBITS = [
     desc: '面向多角色长周期 AI 协作——一个人也是一支乐团：AI 管家统筹、多岗位数字员工协奏、人工全程在场。',
     tags: ['数字员工', '多 Agent 平台', '开放接入'],
     href: './ensemble-visual/index.html', linkText: '打开工程', external: false
+  },
+  {
+    id: 'V-06', zone: 'visual', sculpture: 'gate',
+    title: '工程判定基准', en: 'ENGINEERING BASIS',
+    desc: '把合入、发版、缺陷、需求、交付五类判断写成可执行规则：5 个案例、15 个判定，同一份输入换个人来判，结论一样。',
+    tags: ['判定工程', '3D 车间', '公开'],
+    href: 'https://siyuanjun.github.io/engineering-basis/', linkText: '打开线上工程', external: true
   }
 ];
 
@@ -583,6 +590,29 @@ function buildSculpture(type, colorHex) {
     r1.position.y = 0.98; r1.rotation.set(0.7, 0.4, 0); g.add(r1);
     const r2 = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.03, 8, 32), glass);
     r2.position.y = 0.98; r2.rotation.set(-0.6, 0.8, 0.3); g.add(r2);
+  } else if (type === 'gate') {
+    // Single judgment gate: two posts, a lintel, verdict lamps, token passing through
+    const base = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.08, 0.36), sharedSteelMat);
+    base.position.y = 0.24; g.add(base);
+    const postGeo = new THREE.BoxGeometry(0.085, 1.10, 0.085);
+    const postL = new THREE.Mesh(postGeo, solid);
+    const postR = new THREE.Mesh(postGeo, solid);
+    postL.position.set(-0.50, 0.72, 0); postR.position.set(0.50, 0.72, 0);
+    g.add(postL, postR);
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.08, 0.10), neon);
+    lintel.position.y = 1.26; g.add(lintel);
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.026, 0.026), glass);
+    strip.position.set(0, 1.16, 0.06); g.add(strip);
+    [-0.28, 0, 0.28].forEach(x => {
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 12), x === 0 ? neon : solid);
+      lamp.position.set(x, 1.36, 0.02); g.add(lamp);
+    });
+    const tokenIn = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), solid);
+    tokenIn.position.set(0, 0.62, 0.46); g.add(tokenIn);
+    const tokenOut = new THREE.Mesh(new THREE.OctahedronGeometry(0.10, 0), neon);
+    tokenOut.position.set(0, 0.60, -0.32); g.add(tokenOut);
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(0.60, 0.025, 8, 36), glass);
+    halo.rotation.x = Math.PI / 2; halo.position.y = 0.30; g.add(halo);
   } else {
     // Ensemble: central conductor + 5 orbiting role prisms
     const center = new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), neon);
