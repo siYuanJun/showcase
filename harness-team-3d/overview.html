@@ -2226,13 +2226,21 @@ function animate(){
   for (const it of items) {
     const s = project(it.get());
     if (!s.vis) { it.el.style.opacity = 0; continue; }
-    const r = {x1:s.x - it.w / 2, x2:s.x + it.w / 2, y1:s.y - it.h / 2, y2:s.y + it.h / 2};
-    const clash = placed.some(o => r.x1 < o.x2 && r.x2 > o.x1 && r.y1 < o.y2 && r.y2 > o.y1);
-    if (clash) { it.el.style.opacity = 0; continue; }
-    it.el.style.left = s.x + 'px';
-    it.el.style.top = s.y + 'px';
+    const clashAt = (x, y) => placed.some(o => x - it.w / 2 < o.x2 && x + it.w / 2 > o.x1 && y - it.h / 2 < o.y2 && y + it.h / 2 > o.y1);
+    let lx = s.x, ly = s.y, hit = clashAt(lx, ly);
+    if (hit) {
+      // 同一工位多台机器时标签会重叠：先上下错位，再左右让位，避免整块标签直接消失
+      const gap = it.h + 6;
+      const offsets = [[0, -gap], [0, gap], [-it.w * .55, 0], [it.w * .55, 0], [0, -gap * 2], [0, gap * 2], [-it.w * .55, -gap], [it.w * .55, gap]];
+      for (const [dx, dy] of offsets) {
+        if (!clashAt(s.x + dx, s.y + dy)) { lx = s.x + dx; ly = s.y + dy; hit = false; break; }
+      }
+    }
+    if (hit) { it.el.style.opacity = 0; continue; }
+    it.el.style.left = lx + 'px';
+    it.el.style.top = ly + 'px';
     it.el.style.opacity = it.priority >= 3 ? 1 : .88;
-    placed.push(r);
+    placed.push({x1: lx - it.w / 2, x2: lx + it.w / 2, y1: ly - it.h / 2, y2: ly + it.h / 2});
   }
 
   if (!factoryRT && flow.length >= 2) {
